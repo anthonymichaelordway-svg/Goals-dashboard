@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="2027">
+  <title>2027 Planner</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> 2027 Planner</div>
+    <button class="icon-btn" id="openSettings" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <main id="app">
+    <!-- TODAY -->
+    <section class="view active" data-view="today">
+      <div class="card hero">
+        <div class="hero-left">
+          <div class="hero-date" id="heroDate"></div>
+          <div class="hero-sub" id="heroSub"></div>
+          <div class="year-bar"><div id="yearFill"></div></div>
+          <div class="hero-mini" id="yearLabel"></div>
+        </div>
+        <div class="ring" id="dayRing" aria-label="Today's progress">
+          <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"/><circle class="fill" cx="50" cy="50" r="42"/></svg>
+          <div class="ring-text"><b id="dayPct">0</b><small>% done</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Top 3 today</h2><span class="muted" id="top3Count"></span></div>
+        <ul class="checklist" id="top3"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>To-do</h2><span class="muted" id="todoCount"></span></div>
+        <form class="add-row" id="todoForm">
+          <input id="todoInput" placeholder="Add a task…" autocomplete="off" enterkeyhint="done">
+          <button class="btn">Add</button>
+        </form>
+        <ul class="checklist" id="todos"></ul>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><h2>Water</h2><span class="muted" id="waterGoalLbl"></span></div>
+          <div class="big"><b id="waterNum">0</b><small id="waterOf">/8</small></div>
+          <div class="pips" id="waterPips"></div>
+          <div class="stepper"><button data-water="-1">−</button><button class="accent" data-water="1">+</button></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Sleep</h2><span class="muted" id="sleepAvg"></span></div>
+          <div class="big"><b id="sleepNum">0</b><small>h</small></div>
+          <div class="bars" id="sleepBars"></div>
+          <div class="stepper"><button data-sleep="-0.5">−</button><button class="accent" data-sleep="0.5">+</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Today's habits</h2><span class="muted" id="habitTodayCount"></span></div>
+        <ul class="checklist" id="habitsToday"></ul>
+        <p class="empty" id="habitsTodayEmpty" hidden>No habits yet. Add some on the Habits tab.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Clear your head</h2><span class="muted">brain dump</span></div>
+        <textarea id="dump" rows="4" placeholder="Anything on your mind. Dentist Tue 4pm, call Mom, buy flowers…"></textarea>
+        <div class="row-end"><button class="btn ghost" id="dumpToTodos">Turn lines into tasks</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>One line a day</h2><span class="muted">journal</span></div>
+        <textarea id="journalToday" rows="2" placeholder="What's worth remembering about today?"></textarea>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section class="view" data-view="habits">
+      <div class="card">
+        <div class="card-head"><h2>Habits &amp; streaks</h2><span class="muted">last 7 days</span></div>
+        <form class="add-row" id="habitForm">
+          <input id="habitInput" placeholder="New habit, e.g. Read before bed" autocomplete="off" enterkeyhint="done">
+          <button class="btn">Add</button>
+        </form>
+        <div id="habitGrid"></div>
+        <p class="empty" id="habitEmpty" hidden>Add a habit you want to build in 2027.</p>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="view" data-view="goals">
+      <div class="card hero slim">
+        <div>
+          <div class="hero-date small">2027 goals</div>
+          <div class="hero-sub" id="goalsSummary"></div>
+        </div>
+        <div class="ring sm" id="goalsRing">
+          <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"/><circle class="fill" cx="50" cy="50" r="42"/></svg>
+          <div class="ring-text"><b id="goalsPct">0</b><small>%</small></div>
+        </div>
+      </div>
+      <form class="card add-goal" id="goalForm">
+        <h2>Add a goal</h2>
+        <input id="goalTitle" placeholder="e.g. Run a half marathon" required autocomplete="off">
+        <div class="add-row">
+          <select id="goalArea">
+            <option>Health</option><option>Money</option><option>Career</option>
+            <option>Relationships</option><option>Growth</option><option>Fun</option>
+          </select>
+          <select id="goalQuarter">
+            <option value="">Any time</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+          </select>
+          <button class="btn">Add</button>
+        </div>
+      </form>
+      <div id="goalList"></div>
+      <p class="empty" id="goalEmpty" hidden>No goals yet. What do you want 2027 to look like?</p>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="view" data-view="journal">
+      <div class="card">
+        <div class="card-head"><h2>Journal</h2><span class="muted" id="journalCount"></span></div>
+        <ul class="journal" id="journalList"></ul>
+        <p class="empty" id="journalEmpty" hidden>Write one line on the Today tab and it shows up here.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="today"><span>◉</span>Today</button>
+    <button class="tab" data-tab="habits"><span>✓</span>Habits</button>
+    <button class="tab" data-tab="goals"><span>★</span>2027</button>
+    <button class="tab" data-tab="journal"><span>✎</span>Journal</button>
+  </nav>
+
+  <dialog id="settings">
+    <form method="dialog" class="sheet">
+      <h2>Settings</h2>
+      <label>Your name <input id="setName" placeholder="Optional"></label>
+      <label>Daily water goal (glasses) <input id="setWater" type="number" min="1" max="20"></label>
+      <label>Sleep goal (hours) <input id="setSleep" type="number" min="4" max="12" step="0.5"></label>
+      <p class="muted small">Everything is saved on this phone only. Make a backup now and then.</p>
+      <div class="row-wrap">
+        <button type="button" class="btn ghost" id="exportBtn">Save backup</button>
+        <label class="btn ghost file">Restore backup<input type="file" id="importFile" accept="application/json" hidden></label>
+      </div>
+      <div class="row-end"><button class="btn" value="ok">Done</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
